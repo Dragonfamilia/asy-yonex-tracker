@@ -1,0 +1,35 @@
+[
+  {
+    "id": "sample_asy_77_limited_01",
+    "shortCode": "sample_asy77",
+    "ownerUsername": "yonex_kr",
+    "url": "https://www.instagram.com/yonex_kr/",
+    "displayUrl": "",
+    "caption": "[테스트 샘플] 안세영 ASY 에디션 ASTROX 77 PRO 리미티드 한정판 국내 출시 예고! 요넥스 공식몰 및 지정 대리점 한정 수량 발매 예정.",
+    "ageDays": 2,
+    "commentsCount": 0,
+    "likesCount": 1420
+  },
+  {
+    "id": "sample_noise_tennis_02",
+    "shortCode": "sample_ezone",
+    "ownerUsername": "yonex_kr",
+    "url": "https://www.instagram.com/yonex_kr/",
+    "displayUrl": "",
+    "caption": "[테스트 샘플] YONEX EZONE 100 테니스 라켓 신상 컬러 공개",
+    "ageDays": 3,
+    "commentsCount": 0,
+    "likesCount": 310
+  },
+  {
+    "id": "sample_old_post_03",
+    "shortCode": "sample_old77",
+    "ownerUsername": "yonex_badminton",
+    "url": "https://www.instagram.com/yonex_badminton/",
+    "displayUrl": "",
+    "caption": "[테스트 샘플] An Se Young ASTROX 77 Limited Edition archive post (45일 전 게시물 — 30일 필터 검증용)",
+    "ageDays": 45,
+    "commentsCount": 0,
+    "likesCount": 5200
+  }
+]

@@ -1,0 +1,58 @@
+{
+  "window_days": 30,
+  "blacklist_keywords": [
+    "단체복", "동호회복", "클럽티", "팀복", "유니폼 제작", "커스텀", "마킹", "전사",
+    "양말 단품", "단품 양말", "배드민턴 양말", "오버그립", "그립 단품", "그립테이프",
+    "셔틀콕", "키링", "열쇠고리", "스티커", "배지", "중고", "리퍼", "레플리카",
+    "스타일", "호환", "사은품", "거트만", "스트링만", "손목아대", "헤어밴드"
+  ],
+  "blocked_malls": [
+    "쿠팡", "11번가", "g마켓", "지마켓", "옥션", "인터파크", "위메프", "티몬",
+    "알리익스프레스", "테무", "temu", "aliexpress", "번개장터", "당근"
+  ],
+  "min_price_krw": {
+    "racket": 100000,
+    "shoes": 70000,
+    "bag": 40000,
+    "apparel": 30000,
+    "default": 25000
+  },
+  "category_keywords": {
+    "racket": ["라켓", "아스트록스", "astrox", "나노플레어", "nanoflare", "아크세이버", "arcsaber", "듀오라", "4u", "3u"],
+    "shoes": ["배드민턴화", "신발", "슈즈", "에어러스", "aerus", "파워쿠션", "power cushion", "65z"],
+    "bag": ["가방", "토너먼트백", "라켓백", "백팩", "스탠드백", "bag"],
+    "apparel": ["티셔츠", "유니폼", "반팔", "반소매", "긴팔", "트레이닝", "자켓", "후드", "바지", "팬츠", "스커트", "의류"]
+  },
+  "target_groups": {
+    "player_or_edition": ["안세영", "asy", "an se young", "an se-young", "anseyoung"],
+    "series": ["아스트록스", "astrox"],
+    "model_number": "77"
+  },
+  "scoring": {
+    "priority_weights": {
+      "1": 30,
+      "2": 20,
+      "3": 20,
+      "4": 10
+    },
+    "limited_keywords": [
+      "한정판", "한정", "리미티드", "limited", "에디션", "edition", "스페셜", "special",
+      "기념", "사인", "친필", "시그니처", "signature", "넘버링", "콜라보", "팝업", "exclusive", "단독"
+    ],
+    "limited_points": 45,
+    "limited_multi_bonus": 10,
+    "precision_keywords": ["asy", "pro", "프로"],
+    "precision_points": 15,
+    "recency_7d_points": 10,
+    "recency_30d_points": 5,
+    "penalty_keywords": ["이월", "땡처리", "아울렛", "주니어", "키즈", "아동"],
+    "penalty_points": 35,
+    "urgent_threshold": 70,
+    "general_threshold": 40
+  },
+  "state": {
+    "miss_threshold": 2,
+    "restock_cooldown_hours": 6,
+    "max_history_days": 30
+  }
+}

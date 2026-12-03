@@ -1,0 +1,49 @@
+name: An Se-young Yonex Limited Monitor
+
+on:
+  schedule:
+    - cron: "13 */6 * * *"   # Every 6 hours (KST 03:13, 09:13, 15:13, 21:13)
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: asy-yonex-monitor
+  cancel-in-progress: false
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run unit tests
+        run: python -m unittest discover -s backend/tests -t backend
+
+      - name: Run monitor and send alerts
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          APIFY_API_TOKEN: ${{ secrets.APIFY_API_TOKEN }}         # Priority 1: apify/instagram-scraper REST API
+          NAVER_CLIENT_ID: ${{ secrets.NAVER_CLIENT_ID }}         # optional: Naver Blog + Shopping API
+          NAVER_CLIENT_SECRET: ${{ secrets.NAVER_CLIENT_SECRET }} # optional: Naver Blog + Shopping API
+          NOTIFY_GENERAL: ${{ vars.NOTIFY_GENERAL }}              # optional: set "1" to also alert general items
+        run: python backend/scripts/run_monitor.py
+
+      - name: Commit updated state and dashboard data
+        run: |
+          git config user.name "asy-yonex-tracker-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/seen_items.json docs/data/latest.json
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "data: update An Se-young Yonex monitor snapshot"
+            git push
+          fi

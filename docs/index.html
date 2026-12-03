@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>안세영 × 요넥스 한정판·재입고 자동 알림판</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23005bac'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='36'>🏸</text></svg>" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <p class="eyebrow">AN SE-YOUNG × YONEX · 한정판 · 재입고 자동 추적</p>
+      <h1>안세영 요넥스 한정판·신상 알림판</h1>
+      <p class="updated" id="updated">데이터를 불러오는 중입니다…</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="stats" id="stats" aria-label="요약 현황"></section>
+
+    <section class="filters" aria-label="상품 필터">
+      <div class="chip-group" role="group" aria-label="등급 및 재고 필터" id="filter-chips">
+        <button class="chip active" data-filter="ALL" aria-pressed="true">전체 상품</button>
+        <button class="chip" data-filter="URGENT" aria-pressed="false">🚨 긴급 한정판만</button>
+        <button class="chip" data-filter="IN_STOCK" aria-pressed="false">🟢 구매 가능만</button>
+        <button class="chip" data-filter="GENERAL" aria-pressed="false">🏸 일반 신상</button>
+      </div>
+      <div class="controls">
+        <label>정렬 기준
+          <select id="sort">
+            <option value="priority">추천순 (긴급·공식몰·구매가능 우선)</option>
+            <option value="score">한정판 점수 높은 순</option>
+            <option value="price_asc">가격 낮은 순</option>
+            <option value="recent">최근 포착 순</option>
+          </select>
+        </label>
+        <label class="search">상품명·판매처 검색
+          <input id="search" type="search" placeholder="예: 아스트록스, 에어러스, 공식몰" />
+        </label>
+      </div>
+    </section>
+
+    <section aria-label="포착된 상품 목록">
+      <h2 class="sec-title">포착된 요넥스 상품</h2>
+      <div class="product-grid" id="product-grid"></div>
+      <p class="empty" id="empty-products" hidden>조건에 맞는 상품이 없습니다.</p>
+    </section>
+
+    <section class="panel" aria-label="블로그·뉴스·인스타 소식">
+      <h2 class="sec-title">배드민턴 매니아 블로그 · 뉴스 · 공식 인스타 소식</h2>
+      <ul class="feed-list" id="feed-list"></ul>
+      <p class="empty" id="empty-feeds" hidden>포착된 관련 블로그·뉴스 소식이 아직 없습니다.</p>
+    </section>
+
+    <section class="panel" id="sources-panel" aria-label="감시 채널 상태"></section>
+
+    <section class="panel guide" aria-label="등급 및 알림 기준">
+      <h2 class="sec-title">Player Edition 한정판 판별 및 알림 기준 (최근 30일)</h2>
+      <ol>
+        <li><strong>엄격한 3그룹 일치 필터</strong>: <em>① 선수/에디션명(안세영·ASY·An Se Young)</em> + <em>② 시리즈(아스트록스·ASTROX)</em> + <em>③ 모델번호(77)</em>가 <strong>모두 포함</strong>된 자료만 통과합니다. 선수명이 없는 단순 한정판은 자동 제외됩니다.</li>
+        <li><strong>1순위 최우선 감시 (+30점)</strong>: 요넥스 공식 인스타그램(<code>@yonex_kr</code>, <code>@yonex_badminton</code>) 최근 30일 게시물</li>
+        <li><strong>2·3순위 동일 가중치 (+20점)</strong>: 2순위 요넥스 코리아 공식몰(<code>yonexmall.com</code>) · 3순위 배드민턴매니아 공식몰·네이버 블로그(배드민턴 매니아)·Google 뉴스 RSS</li>
+        <li><strong>최신성 기준</strong>: 오늘 기준 <strong>최근 30일 이내</strong> 자료만 수집·표시합니다 (7일 이내 +10점, 8~30일 +5점).</li>
+        <li><strong>중복 없는 즉시 알림</strong>: 70점 이상 + 한정판 키워드가 확인된 <em>긴급 Player Edition</em>의 신규 출시 또는 품절 → 재입고 시에만 텔레그램으로 바로 발송합니다.</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    6시간마다 GitHub Actions가 자동 점검하며, 최종 가격과 재고는 각 쇼핑몰 구매 페이지에서 확인해 주세요.
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

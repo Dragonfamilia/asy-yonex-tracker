@@ -1,0 +1,55 @@
+{
+  "instagram": {
+    "priority": 1,
+    "label": "요넥스 공식 인스타그램 (1순위 · Apify REST API)",
+    "actor": "apify~instagram-scraper",
+    "targets_config": "instagram_targets"
+  },
+  "yonex_mall": {
+    "priority": 2,
+    "label": "요넥스 코리아 공식몰 (2순위)",
+    "base_url": "https://www.yonexmall.com",
+    "search_queries": ["안세영", "ASY", "아스트록스 77", "한정"],
+    "delay_seconds": 3,
+    "max_detail_checks": 12
+  },
+  "badminton_mania": {
+    "priority": 3,
+    "label": "배드민턴매니아 공식몰 (3순위)",
+    "base_url": "https://www.badmintonmania.co.kr",
+    "search_queries": ["안세영", "아스트록스 77", "ASY"],
+    "delay_seconds": 3
+  },
+  "naver_blog": {
+    "priority": 3,
+    "label": "네이버 블로그 · 배드민턴 매니아 (3순위)",
+    "api_queries": [
+      "배드민턴 매니아 안세영 아스트록스 77",
+      "안세영 ASY 아스트록스 77 한정판",
+      "안세영 아스트록스 77 재입고"
+    ],
+    "rss_fallback_queries": [
+      "site:blog.naver.com (\"배드민턴 매니아\" OR \"안세영\") (\"아스트록스 77\" OR \"아스트록스77\") when:30d"
+    ],
+    "delay_seconds": 3,
+    "display": 20
+  },
+  "google_news": {
+    "priority": 3,
+    "label": "Google 뉴스 RSS (3순위)",
+    "delay_seconds": 4,
+    "queries": [
+      {"q": "(\"안세영\" OR \"ASY\") (\"아스트록스 77\" OR \"아스트록스77\" OR \"요넥스 한정판\") when:30d", "hl": "ko", "gl": "KR", "ceid": "KR:ko"},
+      {"q": "\"An Se Young\" (\"Astrox 77\" OR \"Yonex limited\") when:30d", "hl": "en-US", "gl": "US", "ceid": "US:en"}
+    ]
+  },
+  "naver_shopping": {
+    "priority": 4,
+    "label": "네이버 쇼핑 API (4순위 · 선택 백업)",
+    "queries": [
+      "요넥스 안세영 아스트록스 77",
+      "요넥스 ASY 아스트록스 77"
+    ],
+    "display": 30
+  }
+}

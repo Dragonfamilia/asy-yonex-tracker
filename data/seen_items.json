@@ -1,0 +1,70 @@
+{
+  "updated_at": "2026-12-03T04:26:52Z",
+  "items": {
+    "mania:943": {
+      "item_id": "mania:943",
+      "kind": "product",
+      "source": "badminton_mania",
+      "priority": 3.0,
+      "mall": "배드민턴매니아 공식몰",
+      "title": "요넥스 아스트록스77 PRO 선수용 배드민턴라켓 안세영",
+      "url": "https://www.badmintonmania.co.kr/product/요넥스-아스트록스77-pro-선수용-배드민턴라켓-안세영/943/category/101/display/1/",
+      "price": 259000,
+      "original_price": 518000,
+      "image_url": "https://www.badmintonmania.co.kr/web/product/big/202609/581c1ca4746fd8f0b104ff5c4411bd7b.jpg",
+      "category": "racket",
+      "grade": "GENERAL_NEW",
+      "grade_ko": "일반 신상",
+      "score": 45,
+      "reasons": [
+        "3그룹 일치(안세영/ASY·아스트록스·77)",
+        "3순위 출처 +20",
+        "모델 정밀(pro) +15",
+        "최근 7일 +10"
+      ],
+      "stock_status": "IN_STOCK",
+      "snippet": "배드민턴매니아 검색 결과",
+      "matched_query": "안세영",
+      "first_seen": "2026-12-03T03:16:47Z",
+      "last_seen": "2026-12-03T04:26:52Z",
+      "published_at": "2026-12-03T03:16:59Z",
+      "last_alerted_at": "",
+      "last_alert_event": "",
+      "miss_count": 0,
+      "restock_count": 0
+    },
+    "ig:sample_asy77": {
+      "item_id": "ig:sample_asy77",
+      "kind": "social",
+      "source": "instagram",
+      "priority": 1.0,
+      "mall": "[샘플] 요넥스 공식 인스타 (@yonex_kr)",
+      "title": "[테스트 샘플] 안세영 ASY 에디션 ASTROX 77 PRO 리미티드 한정판 국내 출시 예고! 요넥스 공식몰 및 지정 대리점 한정 수량 발매 예정.",
+      "url": "https://www.instagram.com/yonex_kr/",
+      "price": null,
+      "original_price": null,
+      "image_url": "",
+      "category": "social",
+      "grade": "URGENT_LIMITED",
+      "grade_ko": "긴급: 한정판 출시/재입고",
+      "score": 100,
+      "reasons": [
+        "3그룹 일치(안세영/ASY·아스트록스·77)",
+        "1순위 출처 +30",
+        "한정판 키워드(한정판, 리미티드, 에디션) +55",
+        "모델 정밀(asy) +15",
+        "최근 7일 +10"
+      ],
+      "stock_status": "UNKNOWN",
+      "snippet": "[테스트 샘플] 안세영 ASY 에디션 ASTROX 77 PRO 리미티드 한정판 국내 출시 예고! 요넥스 공식몰 및 지정 대리점 한정 수량 발매 예정.",
+      "matched_query": "@yonex_kr",
+      "first_seen": "2026-12-03T04:26:52Z",
+      "last_seen": "2026-12-03T04:26:52Z",
+      "published_at": "2026-12-01T04:26:52Z",
+      "last_alerted_at": "2026-12-03T04:26:52Z",
+      "last_alert_event": "NEW",
+      "miss_count": 0,
+      "restock_count": 0
+    }
+  }
+}

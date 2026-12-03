@@ -1,0 +1,16 @@
+{
+  "_comment": "감시할 인스타그램 계정(accounts)과 해시태그(hashtags)를 자유롭게 추가·수정하세요. results_limit은 무료 크레딧 보호를 위해 코드에서 최대 10개로 강제 제한됩니다.",
+  "accounts": [
+    "yonex_kr",
+    "yonex_badminton"
+  ],
+  "hashtags": [
+    "안세영",
+    "아스트록스77",
+    "요넥스한정판"
+  ],
+  "results_limit": 10,
+  "only_posts_newer_than_days": 30,
+  "scrape_comments": false,
+  "timeout_seconds": 60
+}
