@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T04:26:52Z",
+  "generated_at": "2026-12-03T04:57:18Z",
   "schedule_note": "6시간마다 자동 감시 (GitHub Actions)",
   "telegram_configured": false,
   "summary": {
@@ -8,10 +8,10 @@
     "in_stock": 1,
     "in_stock_urgent": 0,
     "general_new": 1,
-    "feeds_count": 1,
-    "raw_collected": 37,
-    "noise_filtered": 35,
-    "alerts_triggered": 1,
+    "feeds_count": 0,
+    "raw_collected": 41,
+    "noise_filtered": 40,
+    "alerts_triggered": 0,
     "alerts_sent": 0
   },
   "sources": [
@@ -20,9 +20,9 @@
       "label": "요넥스 공식 인스타그램 (1순위 · Apify REST API)",
       "priority": 1.0,
       "enabled": true,
-      "status": "sample",
-      "items": 3,
-      "message": "샘플 모드 (APIFY_API_TOKEN 미설정 — 테스트 JSON으로 전체 파이프라인 검증)"
+      "status": "ok",
+      "items": 7,
+      "message": "Apify REST API 정상 수집 (최대 10건 제한 · 댓글 제외)"
     },
     {
       "name": "yonex_mall",
@@ -70,20 +70,7 @@
       "message": "NAVER_CLIENT_ID/SECRET 미설정 (Secrets에 키 추가 시 쇼핑·블로그 API 자동 활성)"
     }
   ],
-  "recent_alerts": [
-    {
-      "event_type": "NEW",
-      "event_ko": "신규 출시",
-      "item_id": "ig:sample_asy77",
-      "title": "[테스트 샘플] 안세영 ASY 에디션 ASTROX 77 PRO 리미티드 한정판 국내 출시 예고! 요넥스 공식몰 및 지정 대리점 한정 수량 발매 예정.",
-      "mall": "[샘플] 요넥스 공식 인스타 (@yonex_kr)",
-      "price": null,
-      "url": "https://www.instagram.com/yonex_kr/",
-      "grade_ko": "긴급: 한정판 출시/재입고",
-      "score": 100,
-      "at": "2026-12-03T04:26:52Z"
-    }
-  ],
+  "recent_alerts": [],
   "products": [
     {
       "item_id": "mania:943",
@@ -110,7 +97,7 @@
       "snippet": "배드민턴매니아 검색 결과",
       "matched_query": "안세영",
       "first_seen": "2026-12-03T03:16:47Z",
-      "last_seen": "2026-12-03T04:26:52Z",
+      "last_seen": "2026-12-03T04:57:18Z",
       "published_at": "2026-12-03T03:16:59Z",
       "last_alerted_at": "",
       "last_alert_event": "",
@@ -118,39 +105,5 @@
       "restock_count": 0
     }
   ],
-  "feeds": [
-    {
-      "item_id": "ig:sample_asy77",
-      "kind": "social",
-      "source": "instagram",
-      "priority": 1.0,
-      "mall": "[샘플] 요넥스 공식 인스타 (@yonex_kr)",
-      "title": "[테스트 샘플] 안세영 ASY 에디션 ASTROX 77 PRO 리미티드 한정판 국내 출시 예고! 요넥스 공식몰 및 지정 대리점 한정 수량 발매 예정.",
-      "url": "https://www.instagram.com/yonex_kr/",
-      "price": null,
-      "original_price": null,
-      "image_url": "",
-      "category": "social",
-      "grade": "URGENT_LIMITED",
-      "grade_ko": "긴급: 한정판 출시/재입고",
-      "score": 100,
-      "reasons": [
-        "3그룹 일치(안세영/ASY·아스트록스·77)",
-        "1순위 출처 +30",
-        "한정판 키워드(한정판, 리미티드, 에디션) +55",
-        "모델 정밀(asy) +15",
-        "최근 7일 +10"
-      ],
-      "stock_status": "UNKNOWN",
-      "snippet": "[테스트 샘플] 안세영 ASY 에디션 ASTROX 77 PRO 리미티드 한정판 국내 출시 예고! 요넥스 공식몰 및 지정 대리점 한정 수량 발매 예정.",
-      "matched_query": "@yonex_kr",
-      "first_seen": "2026-12-03T04:26:52Z",
-      "last_seen": "2026-12-03T04:26:52Z",
-      "published_at": "2026-12-01T04:26:52Z",
-      "last_alerted_at": "2026-12-03T04:26:52Z",
-      "last_alert_event": "NEW",
-      "miss_count": 0,
-      "restock_count": 0
-    }
-  ]
+  "feeds": []
 }
