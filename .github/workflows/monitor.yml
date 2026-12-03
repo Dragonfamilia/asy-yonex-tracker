@@ -2,7 +2,12 @@ name: An Se-young Yonex Limited Monitor
 
 on:
   schedule:
-    - cron: "13 */6 * * *"   # Every 6 hours (KST 03:13, 09:13, 15:13, 21:13)
+    # Primary 6-hour slots (KST 03:17, 09:17, 15:17, 21:17)
+    - cron: "17 0,6,12,18 * * *"
+    # Backup safety-net slots (+30m and +66m): exit in 0.1s with 0 API calls if primary ran;
+    # automatically catch up if GitHub Actions drops a scheduled trigger under load.
+    - cron: "47 0,6,12,18 * * *"
+    - cron: "23 1,7,13,19 * * *"
   workflow_dispatch: {}
 
 permissions:
@@ -34,7 +39,12 @@ jobs:
           NAVER_CLIENT_ID: ${{ secrets.NAVER_CLIENT_ID }}         # optional: Naver Blog + Shopping API
           NAVER_CLIENT_SECRET: ${{ secrets.NAVER_CLIENT_SECRET }} # optional: Naver Blog + Shopping API
           NOTIFY_GENERAL: ${{ vars.NOTIFY_GENERAL }}              # optional: set "1" to also alert general items
-        run: python backend/scripts/run_monitor.py
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            python backend/scripts/run_monitor.py --min-interval-hours 5
+          else
+            python backend/scripts/run_monitor.py
+          fi
 
       - name: Commit updated state and dashboard data
         run: |
