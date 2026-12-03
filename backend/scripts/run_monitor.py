@@ -22,8 +22,19 @@ def main() -> None:
     ap.add_argument("--dry-run", action="store_true", help="do not save state or send real Telegram messages")
     ap.add_argument("--no-notify", action="store_true", help="skip Telegram notifications")
     ap.add_argument("--no-fetch", action="store_true", help="export from stored seen_items without fetching")
+    ap.add_argument(
+        "--min-interval-hours",
+        type=float,
+        default=0.0,
+        help="skip run if latest.json was updated within N hours (used by redundant cron backups)",
+    )
     args = ap.parse_args()
-    pipeline.run(fetch=not args.no_fetch, dry_run=args.dry_run, no_notify=args.no_notify)
+    pipeline.run(
+        fetch=not args.no_fetch,
+        dry_run=args.dry_run,
+        no_notify=args.no_notify,
+        min_interval_hours=args.min_interval_hours,
+    )
 
 
 if __name__ == "__main__":
