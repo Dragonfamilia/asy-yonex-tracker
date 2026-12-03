@@ -12,6 +12,7 @@ from tracker.adapters.yonex_mall import parse_detail_stock, parse_search_html as
 from tracker.filtering.classifier import EXCLUDED, GENERAL_NEW, URGENT_LIMITED, evaluate
 from tracker.models import RawItem
 from tracker.notifier.telegram import format_alert
+from tracker.pipeline import should_skip_recent
 from tracker.state import store
 from tracker.util import iso
 
@@ -219,6 +220,15 @@ class TestStateAndAlerts(unittest.TestCase):
             store.save_state(p, {"items": {"a": {"title": "t"}}}, NOW)
             loaded = store.load_state(p)
             self.assertEqual(loaded["items"]["a"]["title"], "t")
+
+    def test_min_interval_guard_for_backup_cron(self):
+        with tempfile.TemporaryDirectory() as td:
+            out = Path(td) / "latest.json"
+            out.write_text('{"generated_at": "2026-12-03T01:30:00Z"}', encoding="utf-8")
+            skip, _ = should_skip_recent(out, 5.0, NOW)  # 30 mins elapsed -> skip backup slot
+            self.assertTrue(skip)
+            skip2, _ = should_skip_recent(out, 5.0, NOW + timedelta(hours=5))  # 5.5h elapsed -> run!
+            self.assertFalse(skip2)
 
 
 if __name__ == "__main__":
