@@ -171,21 +171,45 @@ function bind() {
   $("search").addEventListener("input", (e) => { state.q = e.target.value; renderProducts(); });
 }
 
-async function main() {
-  bind();
+function nextScheduleText() {
+  // KST scheduled slots: 03:17, 09:17, 15:17, 21:17
+  const nowKst = new Date(Date.now() + 9 * 3600 * 1000);
+  const minsNow = nowKst.getUTCHours() * 60 + nowKst.getUTCMinutes();
+  const slots = [3 * 60 + 17, 9 * 60 + 17, 15 * 60 + 17, 21 * 60 + 17];
+  let next = slots.find((s) => s > minsNow);
+  let dayPrefix = "오늘";
+  if (next === undefined) {
+    next = slots[0];
+    dayPrefix = "내일";
+  }
+  const h = Math.floor(next / 60), m = next % 60;
+  const ampm = h < 12 ? "오전" : "오후";
+  const h12 = h % 12 || 12;
+  return `${dayPrefix} ${ampm} ${h12}:${String(m).padStart(2, "0")}경`;
+}
+
+async function loadLatest() {
   try {
     const res = await fetch(`data/latest.json?t=${Date.now()}`, { cache: "no-store" });
     if (!res.ok) throw new Error(res.status);
     state.data = await res.json();
-    $("updated").textContent = `마지막 감시: ${fmtDate(state.data.generated_at)} (한국 시간) · ${state.data.schedule_note}`;
+    $("updated").textContent =
+      `마지막 감시: ${fmtDate(state.data.generated_at)} (한국 시간) · 다음 자동 감시: ${nextScheduleText()} (6시간 간격)`;
     renderStats(state.data);
     renderProducts();
     renderFeeds(state.data);
     renderSources(state.data);
   } catch (err) {
-    $("updated").textContent = "데이터를 불러오지 못했습니다. 잠시 후 새로고침해 주세요.";
+    $("updated").textContent = "데이터를 불러오지 못했습니다. 잠시 후 자동으로 다시 시도합니다.";
     console.error(err);
   }
+}
+
+async function main() {
+  bind();
+  await loadLatest();
+  // Auto-refresh dashboard data every 5 minutes so an open browser tab stays up to date
+  setInterval(loadLatest, 5 * 60 * 1000);
 }
 
 main();
