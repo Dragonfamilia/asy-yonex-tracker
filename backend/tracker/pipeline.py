@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import json
 import os
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 
 from . import config
@@ -12,7 +12,7 @@ from .filtering.classifier import EXCLUDED, GENERAL_NEW, URGENT_LIMITED, evaluat
 from .models import RawItem
 from .notifier.telegram import TelegramNotifier
 from .state import store
-from .util import iso, utcnow
+from .util import iso, parse_date, utcnow
 
 STATE_PATH = config.DATA_DIR / "seen_items.json"
 OUTPUT_PATH = config.SITE_DATA_DIR / "latest.json"
@@ -24,17 +24,41 @@ def _sort_key(rec: dict) -> tuple:
     return (grade_rank, stock_rank, float(rec.get("priority", 9)), -int(rec.get("score", 0)), rec.get("last_seen", ""))
 
 
+def should_skip_recent(output_path: Path, min_interval_hours: float, now: datetime) -> tuple[bool, str]:
+    """Return (skip, reason) if latest.json was already refreshed within min_interval_hours."""
+    if min_interval_hours <= 0 or not output_path.exists():
+        return False, ""
+    try:
+        prev = json.loads(output_path.read_text(encoding="utf-8"))
+        prev_dt = parse_date(prev.get("generated_at"))
+    except (OSError, ValueError):
+        return False, ""
+    if not prev_dt:
+        return False, ""
+    elapsed = now - prev_dt
+    if elapsed < timedelta(hours=min_interval_hours):
+        mins = int(elapsed.total_seconds() // 60)
+        return True, f"최근 {mins}분 전 이미 갱신됨 (최소 간격 {min_interval_hours:g}시간 — 중복 호출 및 Apify 크레딧 절약)"
+    return False, ""
+
+
 def run(
     *,
     fetch: bool = True,
     dry_run: bool = False,
     no_notify: bool = False,
+    min_interval_hours: float = 0.0,
     now: datetime | None = None,
     extra_items: list[RawItem] | None = None,
     state_path: Path = STATE_PATH,
     output_path: Path = OUTPUT_PATH,
 ) -> dict:
     now = now or utcnow()
+    if fetch and min_interval_hours > 0:
+        skip, reason = should_skip_recent(output_path, min_interval_hours, now)
+        if skip:
+            print(f"[skip] {reason}")
+            return {"skipped": True, "reason": reason}
     rules = config.load("rules")
     state = store.load_state(state_path)
     # Remove test sample items automatically once a real APIFY_API_TOKEN is configured
