@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T18:24:20Z",
+  "generated_at": "2026-12-09T11:20:57Z",
   "schedule_note": "6시간마다 자동 감시 (GitHub Actions)",
   "telegram_configured": true,
   "summary": {
@@ -9,8 +9,8 @@
     "in_stock_urgent": 0,
     "general_new": 1,
     "feeds_count": 0,
-    "raw_collected": 41,
-    "noise_filtered": 40,
+    "raw_collected": 34,
+    "noise_filtered": 33,
     "alerts_triggered": 0,
     "alerts_sent": 0
   },
@@ -21,8 +21,8 @@
       "priority": 1.0,
       "enabled": true,
       "status": "ok",
-      "items": 7,
-      "message": "Apify REST API 정상 수집 (최대 10건 제한 · 댓글 제외)"
+      "items": 0,
+      "message": "Apify API 요청 실패(다음 소스로 안전 진행): The read operation timed out"
     },
     {
       "name": "yonex_mall",
@@ -97,7 +97,7 @@
       "snippet": "배드민턴매니아 검색 결과",
       "matched_query": "안세영",
       "first_seen": "2026-12-03T03:16:47Z",
-      "last_seen": "2026-12-08T18:24:20Z",
+      "last_seen": "2026-12-09T11:20:57Z",
       "published_at": "2026-12-03T03:16:59Z",
       "last_alerted_at": "",
       "last_alert_event": "",
