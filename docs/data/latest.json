@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T11:20:57Z",
+  "generated_at": "2026-12-10T03:00:05Z",
   "schedule_note": "6시간마다 자동 감시 (GitHub Actions)",
   "telegram_configured": true,
   "summary": {
@@ -9,8 +9,8 @@
     "in_stock_urgent": 0,
     "general_new": 1,
     "feeds_count": 0,
-    "raw_collected": 34,
-    "noise_filtered": 33,
+    "raw_collected": 41,
+    "noise_filtered": 40,
     "alerts_triggered": 0,
     "alerts_sent": 0
   },
@@ -21,8 +21,8 @@
       "priority": 1.0,
       "enabled": true,
       "status": "ok",
-      "items": 0,
-      "message": "Apify API 요청 실패(다음 소스로 안전 진행): The read operation timed out"
+      "items": 7,
+      "message": "Apify REST API 정상 수집 (최대 10건 제한 · 댓글 제외)"
     },
     {
       "name": "yonex_mall",
@@ -56,9 +56,9 @@
       "label": "Google 뉴스 RSS (3순위)",
       "priority": 3.0,
       "enabled": true,
-      "status": "ok",
+      "status": "blocked",
       "items": 0,
-      "message": ""
+      "message": "HTTP 429 접근 제한 감지 — 우회 없이 중단: https://news.google.com/rss/search?q=%28%22%EC%95%88%EC%84%B8%EC%98%81%22+OR+%22ASY%22%29+%28%22%EC%95%84%EC%8A%A4%ED%8A%B8%EB%A1%9D%EC%8A%A4+77%22+OR+%22%EC%95%84%EC%8A%A4%ED%8A%B8%EB%A1%9D%EC%8A%A477%22+OR+%22%EC%9A%94%EB%84%A5%"
     },
     {
       "name": "naver_shopping",
@@ -97,7 +97,7 @@
       "snippet": "배드민턴매니아 검색 결과",
       "matched_query": "안세영",
       "first_seen": "2026-12-03T03:16:47Z",
-      "last_seen": "2026-12-09T11:20:57Z",
+      "last_seen": "2026-12-10T03:00:05Z",
       "published_at": "2026-12-03T03:16:59Z",
       "last_alerted_at": "",
       "last_alert_event": "",
