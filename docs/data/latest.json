@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T05:58:45Z",
+  "generated_at": "2026-12-25T13:45:46Z",
   "schedule_note": "6시간마다 자동 감시 (GitHub Actions)",
   "telegram_configured": true,
   "summary": {
@@ -9,8 +9,8 @@
     "in_stock_urgent": 0,
     "general_new": 1,
     "feeds_count": 0,
-    "raw_collected": 50,
-    "noise_filtered": 50,
+    "raw_collected": 53,
+    "noise_filtered": 52,
     "alerts_triggered": 0,
     "alerts_sent": 0
   },
@@ -38,9 +38,9 @@
       "label": "배드민턴매니아 공식몰 (3순위)",
       "priority": 3.0,
       "enabled": true,
-      "status": "blocked",
-      "items": 0,
-      "message": "HTTP 403 접근 제한 감지 — 우회 없이 중단: https://www.badmintonmania.co.kr/product/search.html?keyword=%EC%95%88%EC%84%B8%EC%98%81"
+      "status": "ok",
+      "items": 3,
+      "message": ""
     },
     {
       "name": "naver_blog",
@@ -97,7 +97,7 @@
       "snippet": "배드민턴매니아 검색 결과",
       "matched_query": "안세영",
       "first_seen": "2026-12-03T03:16:47Z",
-      "last_seen": "2026-12-24T19:16:45Z",
+      "last_seen": "2026-12-25T13:45:46Z",
       "published_at": "2026-12-03T03:16:59Z",
       "last_alerted_at": "",
       "last_alert_event": "",
