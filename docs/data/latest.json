@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T06:30:19Z",
+  "generated_at": "2026-12-28T22:27:10Z",
   "schedule_note": "6시간마다 자동 감시 (GitHub Actions)",
   "telegram_configured": true,
   "summary": {
@@ -56,9 +56,9 @@
       "label": "Google 뉴스 RSS (3순위)",
       "priority": 3.0,
       "enabled": true,
-      "status": "ok",
+      "status": "blocked",
       "items": 0,
-      "message": ""
+      "message": "HTTP 429 접근 제한 감지 — 우회 없이 중단: https://news.google.com/rss/search?q=%22An+Se+Young%22+%28%22Astrox+77%22+OR+%22Yonex+limited%22%29+when%3A30d&hl=en-US&gl=US&ceid=US%3Aen"
     },
     {
       "name": "naver_shopping",
@@ -97,7 +97,7 @@
       "snippet": "배드민턴매니아 검색 결과",
       "matched_query": "안세영",
       "first_seen": "2026-12-03T03:16:47Z",
-      "last_seen": "2026-12-28T06:30:19Z",
+      "last_seen": "2026-12-28T22:27:10Z",
       "published_at": "2026-12-03T03:16:59Z",
       "last_alerted_at": "",
       "last_alert_event": "",
